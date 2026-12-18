@@ -1,0 +1,13 @@
+# Your settings and data stay on your computer.
+config.toml
+data/
+output/
+state/
+logs/
+demo/data/
+demo/output/
+demo/state/
+.venv/
+__pycache__/
+.pytest_cache/
+*.tmp

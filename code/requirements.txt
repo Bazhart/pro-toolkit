@@ -1,0 +1,4 @@
+# Everything else is in Python's standard library (3.10 or newer).
+keyring>=24          # secrets_store.py: Windows Credential Manager / macOS Keychain
+tomli>=2.0; python_version < "3.11"   # reads config.toml on Python 3.10 (built in from 3.11)
+pytest>=7            # only to run the tests

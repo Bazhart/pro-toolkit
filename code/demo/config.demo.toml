@@ -1,0 +1,12 @@
+# Settings for the demo: same as config.example.toml, but every folder is under demo/.
+# Lets you run any single script on the demo data, for example:
+#   python outreach.py --config demo/config.demo.toml --send
+# (with email = "csv", "sending" only writes .eml files to demo/output/outbox)
+
+[paths]
+data_dir = "demo/data"
+output_dir = "demo/output"
+state_dir = "demo/state"
+
+[adapters]
+email = "csv"

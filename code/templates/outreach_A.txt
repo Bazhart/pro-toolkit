@@ -1,0 +1,12 @@
+Subject: Quick check-in on $product
+
+Hi $first_name,
+
+I noticed things have been quiet on $product for the last $quiet_weeks weeks
+(you used to have about $used_to $core_action a week).
+
+Is something getting in the way? If it helps, I can set up a 15-minute call
+to look at it together.
+
+Best,
+$sender_name

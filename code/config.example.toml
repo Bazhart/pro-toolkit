@@ -1,0 +1,109 @@
+# CSM toolkit settings.
+# Copy this file to config.toml, then change the values for your company.
+# Section [metrics] must say the same thing as section 4 "Metric definitions"
+# of your company-profile.md. Agree it with your manager, then never change it silently.
+#
+# Paths are relative to the folder that holds this file (the "code" folder).
+
+[company]
+name = "Example Co"
+product_name = "our product"
+# The ONE action that means "they really used it", written as a plural noun.
+# Used in sentences: "No reports created for 4 weeks".
+core_action = "reports created"
+sender_name = "Your name"
+
+[metrics]
+# Active week = at least this many core actions in one CLOSED week (Monday to Sunday).
+active_week_threshold = 20
+# Power user (Champion) = average of at least power_multiplier x threshold per week...
+power_multiplier = 2.0
+# ...and active in at least this share of the recent weeks.
+power_consistency = 0.75
+# At risk = this many closed quiet weeks in a row after being active.
+# 1-2 quiet weeks are a holiday ("Short Gap"): leave those people alone.
+at_risk_quiet_weeks = 3
+# Dormant = no core action for this many weeks.
+dormant_weeks = 6
+# First N weeks of a user are "New / Onboarding": too early to judge.
+new_user_weeks = 2
+# Trial only = all their active weeks happened in their first N weeks, then silence.
+trial_weeks = 4
+# Growing / Declining compare the last trailing_weeks with the prior_weeks before.
+growth_ratio = 1.3
+decline_ratio = 0.6
+trailing_weeks = 4
+prior_weeks = 4
+# Long-run level ("used to do 30/week") is measured over this many weeks.
+baseline_weeks = 12
+# Paying customer = the "paying" column from your CRM source (yes/no).
+# Write down here which single source of truth it comes from, for the next person:
+paying_source_of_truth = "active subscription in the CRM"
+
+[accounts]
+# Accounts to ignore everywhere (your own team, demo or test accounts). Id or name.
+exclude = ["internal", "test"]
+# An account is "critical" when this share of its users or more is At Risk or worse.
+critical_share = 0.5
+# "healthy" when this share of its users or more is healthy...
+healthy_min_share = 0.6
+# ...and its usage did not drop by more than this (0.25 = 25%).
+healthy_max_drop = 0.25
+
+[outreach]
+# The Monday list: short and doable.
+max_outreach_per_week = 8
+max_per_account = 2
+# Only these categories can be picked, in this order of priority.
+# Every pick must ALSO have at least at_risk_quiet_weeks quiet closed weeks.
+categories = ["At Risk", "Trial Only", "Dormant"]
+# Never contact the same person again within this many weeks (read from sent_log.jsonl).
+cooldown_weeks = 8
+# People never to contact (columns: email, user_id or account; one per line). In data_dir.
+exclusions_file = "exclusions.csv"
+# Email templates. Each person always gets the same variant (A or B), so you can compare.
+templates = ["templates/outreach_A.txt", "templates/outreach_B.txt"]
+
+[feedback]
+# Ratings go from 1 to rating_max stars.
+rating_max = 5
+# Low-rating rates are given per this many core actions (100 = "per 100 reports").
+per_actions = 100
+# Feedback at or below this rating goes to the triage list.
+triage_max_rating = 3
+
+[team_build]
+# Columns that must NEVER reach the team dashboard (money and other private fields).
+# Any column with one of these names is removed, and check_team_build.py fails if one is left.
+sensitive_columns = ["mrr", "arr", "contract_value", "price", "revenue", "invoice_amount", "discount", "owner_notes"]
+# Regular expressions for money. check_team_build.py fails if one of them appears in the team page.
+currency_patterns = ['€', '£', '\$\s?\d', '\b\d[\d,. ]*\s?(EUR|USD|GBP|CHF)\b', '\b(EUR|USD|GBP|CHF)\s?\d', '\b(MRR|ARR)\b']
+
+[paths]
+data_dir = "data"        # where the CSV exports live (csv adapters)
+output_dir = "output"    # warehouse, CSVs, dashboards, drafts (safe to delete)
+state_dir = "state"      # sent_log.jsonl and the triage file: KEEP these, they are your memory
+logs_dir = "logs"
+
+[adapters]
+# Which tool each piece of data comes from. "csv" = CSV exports in data_dir (works everywhere).
+# Other choices: usage = "mixpanel_posthog"; crm = "hubspot" or "salesforce";
+# email = "smtp", "brevo" or "mailchimp". See README "Plug a new tool".
+usage = "csv"
+directory = "csv"
+crm = "csv"
+feedback = "csv"
+# "csv" here = write each email as an .eml file in output/outbox. Nothing leaves your computer.
+email = "csv"
+
+[adapters.smtp]
+host = "smtp.example.com"
+port = 587
+username = "you@example.com"
+from_address = "you@example.com"
+from_name = "Your name"
+use_tls = true
+# Name of the secret in your keychain (python secrets_store.py set SMTP_PASSWORD).
+password_secret = "SMTP_PASSWORD"
+# true = build the email but do not send it. Set to false only when you trust the setup.
+dry_run = true

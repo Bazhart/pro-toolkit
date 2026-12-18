@@ -1,0 +1,11 @@
+{
+  "repos": ["your-org/web-app"],
+  "designers": ["designer-github-handle"],
+  "design_link_domains": ["figma.com"],
+  "frontend_globs": ["**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.css", "**/*.scss", "**/*.html", "**/components/**", "**/styles/**"],
+  "ignore_globs": ["**/*.test.*", "**/*.spec.*", "**/__snapshots__/**", "**/locales/**", "**/i18n/**", "**/*.stories.*"],
+  "since": "7d",
+  "include_open_prs": true,
+  "report_dir": "~/design-audits",
+  "draft_prs": false
+}

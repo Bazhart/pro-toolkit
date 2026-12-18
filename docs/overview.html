@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro toolkit</title>
+<meta name="claude:search" content="Overview of a portable customer success, growth and AI-builder toolkit for Claude Code. Shows how one company profile file feeds ten playbooks, eighteen skills and a small Python kit, which tools it swaps in at a new company, a first-30-days plan and lessons learned. Looks like a lab poster with a deep blue band and a flow diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#070f26);--panel:light-dark(#fff,#0f1d42);--ink:light-dark(#0b1f4b,#e8ecf7);--soft:light-dark(#4a5677,#a9b3d1);--line:light-dark(#d9dfec,#22325e);--band:#0b1f4b;--acc:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(32px,4.8vw,52px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px;line-height:1.2}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#eef1fa}
+.hero p{color:#c3cbe6;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:18px 0 8px}
+.stats div{color:#c3cbe6;font-size:14px}.stats b{display:block;font:800 34px/1.1 "Red Hat Display",sans-serif;color:#fff}
+.stats div:first-child b{color:#ff5c93}
+#flow{width:100%;height:auto;display:block;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .n{font:800 13px "Red Hat Display",sans-serif;color:var(--acc)}
+.card p{color:var(--soft);font-size:15px;margin:0}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:14px;color:var(--soft)}
+td:first-child{font-weight:600}
+.alt{background:light-dark(#e7ebf5,#0b1736)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:12px 14px}
+.step b{display:block;font-family:"Red Hat Display",sans-serif}
+.step span{font-size:14px;color:var(--soft)}
+ol.rules{columns:2 320px;column-gap:32px;padding-left:22px;margin:0}
+ol.rules li{break-inside:avoid;margin:0 0 10px}
+code{font-size:14px;background:light-dark(#e7ebf5,#14244f);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px}
+.skills span.v{opacity:.7}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>One profile file turns my last job's tools into a toolkit for any company</h1>
+<p>Everything I built with Claude Code as a CSM, rewritten without the old stack, data or names. At a new company I fill one file, and every playbook and skill adapts to its CRM, email tool and usage data.</p>
+<div class="stats" id="stats"></div>
+<svg id="flow" viewBox="0 0 1000 300" role="img" aria-label="Company profile feeds playbooks, skills and code, which run the weekly cycle"></svg>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>The same jobs, whatever the tools</h2>
+<p>The profile's stack map says which tool does each job. CSV export plus Claude always works as the fallback.</p>
+<div class="scroll"><table class="stack" id="stack"><thead><tr><th>Job</th><th>Last time</th><th>Works with</th><th>Minimum</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Ten playbooks: how I do each part of the job</h2>
+<div class="grid" id="pbs"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Eighteen skills of mine, eleven generic ones</h2>
+<p>Type the name in Claude Code, or just describe the job. Faded ones are generic skills bundled alongside.</p>
+<div class="skills" id="skills"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>First 30 days at a new company</h2>
+<div class="steps" id="days"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Twelve of the 38 lessons that cost me something</h2>
+<ol class="rules" id="rules"></ol>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Install in five minutes</h2>
+<div class="grid">
+<div class="card"><h3>Mac</h3><p><code>cd pro-toolkit && bash install.sh</code></p></div>
+<div class="card"><h3>Windows</h3><p><code>powershell -ExecutionPolicy Bypass -File .\install.ps1</code></p></div>
+<div class="card"><h3>Then</h3><p>Open Claude Code in your work folder and type <code>/new-company-setup</code>.</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Built 18 December 2026 from 159 Claude Code sessions and the 8 bundle sheets. Career tools live in a separate kit. Nothing here holds customer data or company secrets.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const STATS=[['1','file to fill per company'],['10','playbooks'],['18','skills of mine'],['32','passing code tests'],['38','lessons']];
+document.getElementById('stats').innerHTML=STATS.map(s=>`<div><b>${s[0]}</b>${esc(s[1])}</div>`).join('');
+
+const svg=document.getElementById('flow');
+const box=(x,y,w,h,t,s,fill,ink)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}"/><text x="${x+16}" y="${y+30}" fill="${ink}" font-family="Red Hat Display" font-weight="800" font-size="17">${t}</text><text x="${x+16}" y="${y+52}" fill="${ink}" opacity=".8" font-size="13">${s}</text>`;
+const arr=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff5c93" stroke-width="3" marker-end="url(#a)"/>`;
+let g=`<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c93"/></marker></defs>`;
+g+=box(10,105,220,90,'company-profile.md','stack · metrics · tone · brand','#e0115f','#fff');
+g+=box(330,15,250,76,'10 playbooks','how each job is done','rgba(255,255,255,.1)','#fff');
+g+=box(330,112,250,76,'18 skills','Claude does the work','rgba(255,255,255,.1)','#fff');
+g+=box(330,209,250,76,'Python kit','adapters for any tool','rgba(255,255,255,.1)','#fff');
+g+=arr(230,140,328,55)+arr(230,150,328,150)+arr(230,160,328,245);
+const cyc=['usage','warehouse','dashboards','feedback','outreach'];
+cyc.forEach((c,i)=>{const y=20+i*54;g+=`<rect x="700" y="${y}" width="270" height="42" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/><text x="718" y="${y+27}" fill="#eef1fa" font-size="15">${i+1}. ${c}</text>`;});
+g+=`<text x="700" y="296" fill="#c3cbe6" font-size="13">the weekly cycle, at any company</text>`;
+g+=arr(580,150,696,150);
+svg.innerHTML=g;
+
+const STACK=[
+['CRM','a CRM, read-only','HubSpot, Salesforce, Pipedrive, Attio','account list CSV'],
+['Product usage','weekly exports + Python','Mixpanel, Amplitude, PostHog, SQL','usage CSV'],
+['User directory','identity export','Okta, Auth0, Entra, admin page','user list CSV'],
+['Email sending','an email platform API','Customer.io, Mailchimp, HubSpot, SMTP','drafts, sent by hand'],
+['Feedback','in-product ratings','Intercom, Zendesk, Canny, forms','feedback CSV'],
+['Tickets','dev tracker','Jira, Linear, GitHub Issues','bug report text'],
+['Dashboards','HTML pages','claude.ai pages, Looker, Metabase','one HTML file'],
+['Content','slide master','PowerPoint, Slides, Canva, Figma','deck + Claude']];
+document.querySelector('#stack tbody').innerHTML=STACK.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const PB=[
+['00','Cross-workflows','The map: weekly cycle, version migration, feedback to fix, new account launch, countering a competitor, first 30 days.'],
+['01','Data & dashboards','One local warehouse, a team page and a private page, quick data answers.'],
+['02','Customer feedback loop','Triage, routing, ticket statuses, low-rating rates, clear bug reports.'],
+['03','Adoption & account health','Categories with a reason, power users, version migration, account audits.'],
+['04','Retention & outreach','Monday pick of 5 to 8 people on usage only, short emails, sent log.'],
+['05','Enablement & training','Deck to tutorial, quick-start kit, manual, translations, tutorial videos.'],
+['06','Market intel & pricing','Verified competitor grids, demo video analysis, account one-pagers.'],
+['07','Marketing, events & compliance','Booth, newsletter, LinkedIn visuals, brand kit, approvals.'],
+['08','AI operating system','Memory, knowledge graph, session export, scheduled tasks, secrets, publishing.'],
+['09','Everyday utilities','Batch renames, version diffs, quick Excel, call prep.']];
+document.getElementById('pbs').innerHTML=PB.map(p=>`<div class="card"><div class="n">${p[0]}</div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`).join('');
+
+const SK=['new-company-setup','weekly-health-review','usage-dashboard','data-question','account-audit','churn-outreach','client-email-reply','feedback-triage','onboarding-email-flow','stakeholder-message','training-content-builder','competitor-battlecard','impact-report','brand-kit','field-notes','regulated-translation','bundle-map','handover-kit'];
+const VS=['prototype','watch','explainer-film','email-toolkit','email-marketing','paid-ads','commit-push-pr','pr-shepherd','design-audit','opensource-pipeline','graphify'];
+document.getElementById('skills').innerHTML=SK.map(s=>`<span>${s}</span>`).join('')+VS.map(s=>`<span class="v">${s}</span>`).join('');
+
+const DAYS=[['Day 1','Run /new-company-setup. Fill the stack map.'],['Week 1','Agree "active", "at risk" and "paying" with your manager, in writing.'],['Week 2','First usage pull, warehouse and team dashboard.'],['Week 3','First Monday cycle: health review and 5 to 8 outreach drafts.'],['Week 4','Feedback triage running, brand kit filled, first bundle map.']];
+document.getElementById('days').innerHTML=DAYS.map(d=>`<div class="step"><b>${d[0]}</b><span>${esc(d[1])}</span></div>`).join('');
+
+const RULES=['One definition of "active", written once, read everywhere.','Only closed weeks count. Never score the week in progress.','1 to 2 quiet weeks is a holiday. Act at 3.','Pick who to contact on usage only, never on complaints.','5 to 8 people a week, max 2 per account, checked against a sent log.','Short, human emails: one ask, no sales tone, never repeat the thread.','Judge outreach by usage before and after, not by opens.','Two dashboard builds; a script blocks money on the team page.','Scheduled runs need a lock, and only run when the computer is on.','Secrets live in the OS keychain, never in chat.','No public number without written approval.','Nothing is sent or published without an explicit yes.'];
+document.getElementById('rules').innerHTML=RULES.map(r=>`<li>${esc(r)}</li>`).join('');
+}
+</script>
+</body>
+</html>

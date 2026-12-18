@@ -1,0 +1,11 @@
+Subject: $first_name, can I help with $product?
+
+Hi $first_name,
+
+It has been $quiet_weeks weeks since you last used $product.
+Sometimes it is a busy period, sometimes something is not working as it should.
+
+Just reply with one line telling me which one it is, and I will take it from there.
+
+Thanks,
+$sender_name
