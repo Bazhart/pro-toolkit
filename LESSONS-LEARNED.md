@@ -1,6 +1,6 @@
 # Lessons learned
 
-The rules I learned the hard way in my last role. Each one cost me a broken dashboard, a wrong email or a lost hour. They hold at any company, whatever the tools.
+Operating rules for customer success and growth work. Each one comes from a real mistake: a broken dashboard, a wrong email or a lost hour. They apply at any company, whatever the tools.
 
 ## Definitions and data
 1. **One definition, written once, read everywhere.** "Active", "at risk" and "paying" each get one definition and one source of truth. Agree them with your manager in week 1, in writing. Every script, dashboard and email reads the same value.

@@ -1,102 +1,106 @@
-# Pro toolkit — Customer Success, Growth & AI building with Claude Code
+# Pro toolkit
 
-Everything I built with Claude Code in my last role (CSM on a B2B AI SaaS), rewritten so it works at **any company, with any tools**. No old customer data, no old company names, no secrets.
+**Claude Code tools for Customer Success, Growth and AI building.**
 
-It works with Salesforce or HubSpot or a spreadsheet. With Brevo or Mailchimp or "I send it by hand". The tools change; the method stays.
+Run a weekly account health review, pick who to re-engage, triage product feedback, build usage dashboards, write customer emails in your own voice, produce training content and competitor battlecards. All of it from one Claude Code setup that adapts to the company you work at.
 
-Visual overview: open `docs/overview.html` in a browser.
+Works with Salesforce, HubSpot, Notion or a plain spreadsheet. Sends through Brevo, Mailchimp, or drafts you send yourself.
 
-## How it works in one picture
+Visual overview: [`docs/overview.html`](docs/overview.html)
+
+## How it works
 
 ```
-company-profile.md  ← the ONE file you fill at each new company (stack, metric definitions, tone, brand, routing)
-        │  every skill and playbook reads it first
+company-profile.md   one file per company: stack, metric definitions, tone, brand, routing
+        │            every skill and playbook reads it first
         ▼
-playbooks/   how I do each job, step by step (10 guides)
-skills/      Claude Code skills that do the work (18 of mine + 11 generic ones)
-code/        Python scripts with plug-in "adapters" for any CRM / email tool / usage source (32 tests)
-claude/      session-export hook, scheduled-task templates, agents
-LESSONS-LEARNED.md   38 rules that cost me something to learn
+playbooks/           step-by-step guides for each part of the job (10)
+skills/              Claude Code skills that do the work (18, plus 11 bundled generic skills)
+code/                Python kit with plug-in adapters for any CRM, email tool or usage source
+claude/              session-export hook, scheduled-task templates, agents
+LESSONS-LEARNED.md   38 operating rules for CS and growth work
 ```
 
-## Install (5 minutes)
+The tools change from one company to the next. The method stays the same.
 
-**Mac / Linux**
-```
-cd pro-toolkit
-bash install.sh
+## Install
+
+**macOS / Linux**
+```bash
+git clone https://github.com/Bazhart/pro-toolkit.git
+cd pro-toolkit && bash install.sh
 ```
 
-**Windows**
+**Windows (PowerShell)**
 ```powershell
+git clone https://github.com/Bazhart/pro-toolkit.git
 cd pro-toolkit; powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer never overwrites what you already have (add `--force` / `-Force` to update). It puts skills in `~/.claude/skills`, everything else in `~/.claude/toolkit`, and adds 3 lines to `~/.claude/CLAUDE.md` so Claude knows the toolkit exists.
+The installer never overwrites existing files (`--force` / `-Force` to update). Skills go to `~/.claude/skills`, everything else to `~/.claude/toolkit`, and three lines are added to `~/.claude/CLAUDE.md` so Claude knows where to look.
 
-## First day at a new company
+## Getting started
 
 1. Open Claude Code in your work folder.
-2. Type **`/new-company-setup`**. Claude asks a few plain questions at a time and fills `company-profile.md`: which CRM, where usage data lives, what "active" means, your tone, the brand, who gets bugs.
-3. Agree the **metric definitions** (section 4 of the profile) with your manager, in writing.
-4. Follow the **first 30 days** plan in `playbooks/00-cross-workflows.md`.
+2. Run **`/new-company-setup`**. Claude asks a few questions at a time and fills `company-profile.md`: which CRM, where usage data lives, what "active" means, tone of voice, brand, who handles bugs.
+3. Agree the metric definitions (section 4 of the profile) with your manager, in writing.
+4. Follow the 30-day plan in `playbooks/00-cross-workflows.md`.
 
-## The playbooks
+## Playbooks
 
-| # | Playbook | In one line |
+| # | Playbook | Covers |
 |---|---|---|
-| 00 | Cross-workflows | The map: the weekly cycle, version migrations, feedback → fix, new account launch, countering a competitor, keeping memory, first 30 days |
-| 01 | Data & dashboards | Pull usage, build one local warehouse, two dashboards (team + private), quick data answers |
-| 02 | Customer feedback loop | Triage in-product feedback, route it, tickets, low-rating rates, clear bug reports |
-| 03 | Adoption & account health | Who uses it, how much, categories with a reason, power users, version migration, account audits |
-| 04 | Retention & outreach | Monday pick of 5–8 people on usage only, short emails, sent log, onboarding flows, client replies |
-| 05 | Enablement & training content | Deck → interactive tutorial, quick-start kit, tips library, manual, translations, tutorial videos |
-| 06 | Market intel & pricing | Verified competitor grids, demo video analysis, one-page account sheets, partner pricing prep |
-| 07 | Marketing, events & compliance | Booth, newsletter, LinkedIn visuals, brand kit, "no public number without approval" |
-| 08 | AI operating system | How I run Claude Code: memory, knowledge graph, session export, scheduled tasks, connectors, secrets, publishing |
-| 09 | Everyday utilities | Batch renames, folder splits, version diffs, quick Excel, call prep |
+| 00 | Cross-workflows | Weekly cycle, version migrations, feedback to fix, new account launch, competitive response, first 30 days |
+| 01 | Data & dashboards | Usage pulls, a local warehouse, team and private dashboards, quick data answers |
+| 02 | Customer feedback loop | Triage, routing, ticket statuses, low-rating rates, clear bug reports |
+| 03 | Adoption & account health | Usage categories with a reason, power users, version migration, account audits |
+| 04 | Retention & outreach | Weekly selection of 5–8 people on usage, short emails, sent log, onboarding flows |
+| 05 | Enablement & training | Deck to interactive tutorial, quick-start kit, manual, translations, tutorial videos |
+| 06 | Market intel & pricing | Verified competitor grids, demo video analysis, account one-pagers |
+| 07 | Marketing, events & compliance | Events, newsletters, LinkedIn visuals, brand kit, claim approvals |
+| 08 | AI operating system | Memory, knowledge graph, session export, scheduled tasks, connectors, secrets, publishing |
+| 09 | Everyday utilities | Batch renames, version diffs, quick spreadsheets, call prep |
 
-## The skills (type `/name` in Claude Code, or just describe the job)
+## Skills
+
+Type `/name` in Claude Code, or describe the job.
 
 | Job | Skill |
 |---|---|
-| Start at a new company | `new-company-setup` |
-| Monday health cycle | `weekly-health-review` |
-| Usage dashboard (team + private) | `usage-dashboard` |
-| Quick data question | `data-question` |
-| Audit users vs usage (beta groups, old version, no email) | `account-audit` |
-| Who to contact this week + emails | `churn-outreach` |
-| Reply to a customer thread in my voice | `client-email-reply` |
+| Set up at a new company | `new-company-setup` |
+| Weekly account health review | `weekly-health-review` |
+| Usage dashboard (team and private builds) | `usage-dashboard` |
+| Ad-hoc data question | `data-question` |
+| User directory vs usage audit | `account-audit` |
+| Weekly re-engagement list and emails | `churn-outreach` |
+| Reply to a customer thread in your voice | `client-email-reply` |
 | Feedback triage, tickets, bug reports | `feedback-triage` |
 | Onboarding / lifecycle email flow | `onboarding-email-flow` |
-| Message to manager / devs / team chat | `stakeholder-message` |
-| Training content from a deck, translations, videos | `training-content-builder` |
+| Message for a manager, developers or team chat | `stakeholder-message` |
+| Training content, translations, tutorial videos | `training-content-builder` |
 | Competitor battlecard | `competitor-battlecard` |
 | Pilot impact report | `impact-report` |
 | Apply the company brand | `brand-kit` |
-| Visit / training notes → clean summary | `field-notes` |
-| Translate controlled documents | `regulated-translation` |
-| Map everything I've built | `bundle-map` |
-| Leave a role cleanly | `handover-kit` |
+| Visit and training notes to clean summary | `field-notes` |
+| Controlled document translation | `regulated-translation` |
+| Map everything built with Claude | `bundle-map` |
+| Hand a process over to a colleague | `handover-kit` |
 
-**Generic skills included** (in `vendor-skills/`, see `claude/third-party-skills.md`; licences in `THIRD-PARTY-NOTICES.md`): prototype, watch, explainer-film, email-toolkit, email-marketing, paid-ads, commit-push-pr, pr-shepherd, design-audit, opensource-pipeline (+ 4 agents), graphify.
+**Bundled generic skills** (`vendor-skills/`): prototype, watch, explainer-film, email-toolkit, email-marketing, paid-ads, commit-push-pr, pr-shepherd, design-audit, opensource-pipeline (+ 4 agents), graphify. Licences in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
-## The code (optional)
+## Code kit
 
-`code/` is a small Python kit: warehouse → health scoring → feedback rates → outreach drafts → dashboards → safety check. It runs on fake demo data out of the box:
+A small Python pipeline: warehouse → health scoring → feedback rates → outreach drafts → dashboards → safety check. Runs on demo data out of the box.
 
-```
+```bash
 cd code
-python -m venv .venv          # then activate it
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python run_weekly.py --demo
 ```
 
-To plug a new tool (HubSpot, Mixpanel…), you write one small adapter file. CSV works for everything from day one. See `code/README.md`.
+CSV works for every source from day one. Connecting HubSpot, Salesforce, Mixpanel or another tool means writing one small adapter file. Nothing is ever sent without explicit confirmation. See [`code/README.md`](code/README.md).
 
-## Not in here, on purpose
-- Career tools (job-apply, CVs, cover letters): they live in the separate career kit.
-- Any data, names, links or files from my last company.
+## Licence
 
-## Before you share any of this publicly
-Run `/opensource verify` and add your old company's words to the denylist (company profile, section 7).
+MIT. Bundled third-party skills keep their own licences, see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

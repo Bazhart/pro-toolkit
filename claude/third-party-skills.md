@@ -2,7 +2,6 @@
 
 Skills I use that came from other people or are not tied to any company. The toolkit does not rewrite them. The installer copies them from where they live today (`~/.claude/skills/<name>`, or the toolkit's `vendor-skills/` copy if present) into `~/.claude/skills/` on the new computer. It never overwrites a skill you already have.
 
-Career skills are left out on purpose: they stay in your personal setup, not in a work toolkit.
 
 ## The list
 

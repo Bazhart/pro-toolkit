@@ -49,8 +49,8 @@ footer{color:var(--soft);font-size:14px}
 </head>
 <body>
 <header class="band hero"><div class="wrap">
-<h1>One profile file turns my last job's tools into a toolkit for any company</h1>
-<p>Everything I built with Claude Code as a CSM, rewritten without the old stack, data or names. At a new company I fill one file, and every playbook and skill adapts to its CRM, email tool and usage data.</p>
+<h1>Claude Code tools for Customer Success, Growth and AI building</h1>
+<p>Weekly health reviews, re-engagement, feedback triage, dashboards, customer emails, training content and battlecards. One profile file per company, and every playbook and skill adapts to its CRM, email tool and usage data.</p>
 <div class="stats" id="stats"></div>
 <svg id="flow" viewBox="0 0 1000 300" role="img" aria-label="Company profile feeds playbooks, skills and code, which run the weekly cycle"></svg>
 </div></header>
@@ -58,7 +58,7 @@ footer{color:var(--soft);font-size:14px}
 <section class="band"><div class="wrap">
 <h2>The same jobs, whatever the tools</h2>
 <p>The profile's stack map says which tool does each job. CSV export plus Claude always works as the fallback.</p>
-<div class="scroll"><table class="stack" id="stack"><thead><tr><th>Job</th><th>Last time</th><th>Works with</th><th>Minimum</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table class="stack" id="stack"><thead><tr><th>Job</th><th>Typical setup</th><th>Works with</th><th>Minimum</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -78,7 +78,7 @@ footer{color:var(--soft);font-size:14px}
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Twelve of the 38 lessons that cost me something</h2>
+<h2>Twelve of the 38 operating rules</h2>
 <ol class="rules" id="rules"></ol>
 </div></section>
 
@@ -92,7 +92,7 @@ footer{color:var(--soft);font-size:14px}
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p>Built 18 December 2026 from 159 Claude Code sessions and the 8 bundle sheets. Career tools live in a separate kit. Nothing here holds customer data or company secrets.</p>
+<p>MIT licence. Works with Salesforce, HubSpot, Notion or a spreadsheet; Brevo, Mailchimp or manual sending.</p>
 </div></footer>
 
 <script>
@@ -117,10 +117,10 @@ g+=arr(580,150,696,150);
 svg.innerHTML=g;
 
 const STACK=[
-['CRM','a CRM, read-only','HubSpot, Salesforce, Pipedrive, Attio','account list CSV'],
+['CRM','a CRM, read-only','Salesforce, HubSpot, Notion, Pipedrive','spreadsheet'],
 ['Product usage','weekly exports + Python','Mixpanel, Amplitude, PostHog, SQL','usage CSV'],
 ['User directory','identity export','Okta, Auth0, Entra, admin page','user list CSV'],
-['Email sending','an email platform API','Customer.io, Mailchimp, HubSpot, SMTP','drafts, sent by hand'],
+['Email sending','an email platform API','Brevo, Mailchimp, Customer.io, SMTP','drafts, sent by hand'],
 ['Feedback','in-product ratings','Intercom, Zendesk, Canny, forms','feedback CSV'],
 ['Tickets','dev tracker','Jira, Linear, GitHub Issues','bug report text'],
 ['Dashboards','HTML pages','claude.ai pages, Looker, Metabase','one HTML file'],
