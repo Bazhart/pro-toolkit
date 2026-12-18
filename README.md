@@ -79,7 +79,7 @@ The installer never overwrites what you already have (add `--force` / `-Force` t
 | Map everything I've built | `bundle-map` |
 | Leave a role cleanly | `handover-kit` |
 
-**Generic skills included** (in `vendor-skills/`, see `claude/third-party-skills.md`): prototype, watch, explainer-film, email-toolkit, email-marketing, paid-ads, commit-push-pr, pr-shepherd, design-audit, opensource-pipeline (+ 4 agents), graphify.
+**Generic skills included** (in `vendor-skills/`, see `claude/third-party-skills.md`; licences in `THIRD-PARTY-NOTICES.md`): prototype, watch, explainer-film, email-toolkit, email-marketing, paid-ads, commit-push-pr, pr-shepherd, design-audit, opensource-pipeline (+ 4 agents), graphify.
 
 ## The code (optional)
 
